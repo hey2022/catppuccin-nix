@@ -41,7 +41,8 @@ in
       addons = [
         (sources.fcitx5.override { inherit (cfg) enableRounded; })
       ];
-      settings.addons.classicui.globalSection.Theme = "catppuccin-${cfg.flavor}-${cfg.accent}";
+      settings.addons.classicui.globalSection.Theme =
+        lib.mkIf cfg.apply "catppuccin-${cfg.flavor}-${cfg.accent}";
     };
   };
 }
